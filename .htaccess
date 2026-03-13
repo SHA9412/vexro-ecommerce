@@ -1,0 +1,25 @@
+# 1. Sabse pehle index.php khule
+DirectoryIndex index.php
+
+# 2. Rewrite Engine On
+RewriteEngine On
+RewriteBase /
+
+# 3. Force HTTPS (Updated Logic)
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# 4. Remove .php extension (Isse aapka link vexro.in/dashboard khulega)
+# Agar aap chahte hain ki bina .php likhe page khule toh ye add karein:
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^/]+)$ $1.php [L]
+
+# 5. Sitemap Redirection
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# 6. 404 Custom Error Page (Path check karein)
+ErrorDocument 404 /404.php
+
+# 7. Security
+Options -Indexes
